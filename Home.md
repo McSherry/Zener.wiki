@@ -1,3 +1,5 @@
+![Zener Logo](https://raw.githubusercontent.com/wiki/SynapLink/Zener/images/zener_logo_704x288.png)
+
 ## What is Zener?
 
 If your software uses an HTML renderer to present its GUI, and you're using frameworks such as the [Chromium Embedded Framework](https://code.google.com/p/chromiumembedded/) or [Awesomium](http://www.awesomium.com/), you don't want to have to deal with loading files and pushing them to the HTML renderer's view. Instead, you just want to get on with developing and making sure your software does what it's supposed to. This is where Zener comes in.
