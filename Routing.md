@@ -1,7 +1,7 @@
-- [What is a Route?](#what-is-a-route)
-- [Format Strings](#format-strings)
-    - [Variables](#variables)
-    - [Unbounded Variables](#unbounded-variables)
+1. [What is a Route?](#what-is-a-route)
+2. [Format Strings](#format-strings)
+    1. [Variables](#variables)
+    2. [Unbounded Variables](#unbounded-variables)
 
 ## What is a Route?
 
