@@ -1,3 +1,8 @@
+- [What is a Route?](#what-is-a-route)
+- [Format Strings](#format-strings)
+    - [Variables](#variables)
+    - [Unbounded Variables](#unbounded-variables)
+
 ## What is a Route?
 
 Routes are fairly simple. They comprise a format string and a handler. In the `ZenerCore` class, this format string is compared to the path of an HTTP request. If the path and the string match, the handler is called. Currently, routes are the only way to respond to an HTTP request.
