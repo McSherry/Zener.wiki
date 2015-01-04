@@ -17,7 +17,7 @@ namespace HelloWorld
     {
         static void Main(string[] args)
         {
-            ZenerCoreContext ctx = new ZenerCoreContext(
+            ZenerContext ctx = new ZenerContext(
                 address: IPAddress.Loopback,
                 port:    8080
             );
@@ -34,7 +34,7 @@ namespace HelloWorld
 }
 ```
 
-The class `ZenerCore` takes a `ZenerCoreContext` as an argument for its constructor. The context class contains all the information `ZenerCore` needs to get started, such as the IP address and port to bind to. In this case, we set the IP address to the IPv4 loopback, and the port to `8080`.
+The class `ZenerCore` takes a `ZenerContext` as an argument for its constructor. The context class contains all the information `ZenerCore` needs to get started, such as the IP address and port to bind to. In this case, we set the IP address to the IPv4 loopback, and the port to `8080`.
 
 Once you've started your application with the above code, you should be able to head to [`127.0.0.1:8080`](http://127.0.0.1:8080) to see the message.
 
