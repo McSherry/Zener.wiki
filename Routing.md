@@ -1,0 +1,42 @@
+## What is a Route?
+
+Routes are fairly simple. They comprise a format string and a handler. In the `ZenerCore` class, this format string is compared to the path of an HTTP request. If the path and the string match, the handler is called. Currently, routes are the only way to respond to an HTTP request.
+
+## Format Strings
+
+A format string defines the format that a path must be in to be considered a match. The path is taken from the HTTP request's request line. For example, in an HTTP request to `127.0.0.1/foo/baz`, the path would be `/foo/baz`. In its most basic form, a format string would be exactly the same as the path. For ease of use, the following formats are considered equal.
+
+```
+/foo/baz/
+/foo/baz
+foo/baz/
+foo/baz
+```
+
+### Variables
+
+As well as the basic format string shown above, format strings can contain variables. These variables are passed to the [[route handler|Handlers]] when that handler is called. Variables are defined in format strings using square brackets (`[]`). The name of the variable is placed between these square brackets. This name is used to identify the variable when it is passed to the handler. An example is given below.
+
+```
+/users/[username]/profile
+```
+
+This format string would then match any path with one or more characters in place of `[username]`. The paths `/users/jane/profile` and `/users/0/profile`, for example, would be considered matches. With these examples, the variable `username` would have the values `jane` and `0`. The value in place of `[username]` can contain any valid URI characters, excluding forward slashes.
+
+Additionally, variables that do not immediately follow a forward slash (such as `/foo[baz]`), or variables which are not immediately followed by a forward slash or the end of the path (such as `/[foo]baz`) are not supported. While they may work, this functionality is not guaranteed to persist.
+
+### Unbounded Variables
+
+While the variables described above are useful, the restriction on what the values can contain can prevent certain uses. To get around this, Zener supports a second type of variable. This type is termed "unbounded." 
+
+Declaring an unbounded variable is much the same as declaring a normal variable. The only difference is that a single asterisk (`*`) must prefix the variable's name. An example is given below.
+
+```
+/users/[*username]
+```
+
+This format would then match paths such as `/users/jane/doe`, with the variable `username` having the value `jane/doe`. As unbounded variables can contain any character, there is no character that can indicate the end of a value. Thus, unbounded variables may only appear at the end of a format string. A format string such as `/a/[*b]/c` would never have any matches.
+
+## Handlers
+
+Route handlers are covered in their own article: [[Handlers]].
