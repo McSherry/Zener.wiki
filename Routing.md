@@ -27,6 +27,8 @@ This format string would then match any path with one or more characters in plac
 
 Additionally, variables that do not immediately follow a forward slash (such as `/foo[baz]`), or variables which are not immediately followed by a forward slash or the end of the path (such as `/[foo]baz`) are not supported. While they may work, this functionality is not guaranteed to persist.
 
+**Note:** Variable names are passed to route handlers in lowercase.
+
 ### Unbounded Variables
 
 While the variables described above are useful, the restriction on what the values can contain can prevent certain uses. To get around this, Zener supports a second type of variable. This type is termed "unbounded." 
