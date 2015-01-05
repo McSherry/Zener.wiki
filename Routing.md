@@ -2,10 +2,12 @@
 2. [Format Strings](#format-strings)
     1. [Variables](#variables)
     2. [Unbounded Variables](#unbounded-variables)
+3. [Names](#names)
+4. [Handlers](#handlers)
 
 ## What is a Route?
 
-Routes are fairly simple. They comprise a format string and a handler. In the `ZenerCore` class, this format string is compared to the path of an HTTP request. If the path and the string match, the handler is called. Currently, routes are the only way to respond to an HTTP request.
+Routes are fairly simple. They comprise a format string, a name, and a handler. In the `ZenerCore` class, this format string is compared to the path of an HTTP request. If the path and the string match, the handler is called. Currently, routes are the only way to respond to an HTTP request.
 
 ## Format Strings
 
@@ -45,6 +47,10 @@ Declaring an unbounded variable is much the same as declaring a normal variable.
 ```
 
 This format would then match paths such as `/users/jane/doe`, with the variable `username` having the value `jane/doe`. As unbounded variables can contain any character, there is no character that can indicate the end of a value. Thus, unbounded variables may only appear at the end of a format string. A format string such as `/a/[*b]/c` would never have any matches.
+
+## Names
+
+Route names don't currently have a use (although the `Router` class can look handlers up by name). Route names can be any string value. By default, they're set to the route's format string.
 
 ## Handlers
 
