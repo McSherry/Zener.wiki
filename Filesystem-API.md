@@ -106,7 +106,7 @@ The `DELETE` method allows the deletion of files and directories. The provided p
 
 ## Error Handling
 
-The filesystem API indicates that an error occured through HTTP response status code. This status code (with all methods excluding `HEAD`) is also present in the JSON response body, in the form of a name-value pair with the name `status`.
+The filesystem API indicates that an error occured through HTTP response status codes. This status code (with all methods excluding `HEAD`) is also present in the JSON response body, in the form of a name-value pair with the name `status`.
 
 A reference of HTTP status codes and their meanings is given below.
 
