@@ -6,6 +6,6 @@
 - [[Handlers]]
 
 **`ZenerCore` APIs**
-- [[Filesystem]]
+- [[Filesystem|Filesystem API]]
 - [[Method Call]]
 - [[Events]]
