@@ -67,3 +67,5 @@ Instead of file contents, `GET`ting a directory will return two arrays of paths:
 ```
 
 This response would be given for a request to `:fs/H:\Foo`, a directory containing the files `file.txt` and `file2.txt`, and a subdirectory `Baz`.
+
+**Note:** To access the application's current directory, you would send a `GET` request to `:fs` with no further path (e.g. `127.0.0.1/:fs` would provide the directory listing for the current directory).
