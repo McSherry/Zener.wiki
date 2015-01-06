@@ -3,6 +3,9 @@ The filesystem API is one of the APIs provided by the `ZenerCore` class. It allo
 1. [Using the API](#using-the-api)
     1. [Overview](#overview)
     2. [The `GET` Method](#the-get-method)
+    3. [The `HEAD` Method](#the-head-method)
+    4. [The `POST` Method](#the-post-method)
+    5. [The `DELETE` Method](#the-delete-method)
 
 ## Using the API
 
@@ -69,3 +72,21 @@ Instead of file contents, `GET`ting a directory will return two arrays of paths:
 This response would be given for a request to `:fs/H:\Foo`, a directory containing the files `file.txt` and `file2.txt`, and a subdirectory `Baz`.
 
 **Note:** To access the application's current directory, you would send a `GET` request to `:fs` with no further path (e.g. `127.0.0.1/:fs` would provide the directory listing for the current directory).
+
+### The `HEAD` Method
+
+The `HEAD` method is used when you need to check whether a file or directory exists. It doesn't return a response body due to the HTTP specification's requirement for responses to `HEAD` requests, but will return an HTTP `200` status code on success.
+
+The path provided in the URL should be the path of the file you want to check.
+
+### The `POST` Method
+
+If you need to create a file, or write to an existing file, the `POST` method should be used. The path used in the URL should be the path of the file you want to create or write to. As with most other methods, the `POST` method will return a JSON response containing a `status` variable with the HTTP response status.
+
+```json
+{
+    "status": 200
+}
+```
+
+To specify the data to be written to the file, a `POST` variable with the name `fileContent` should be included with the request. This variable can be passed with the `application/x-www-form-urlencoded` or `multipart/form-data` media types, although the latter is recommended for larger files.
