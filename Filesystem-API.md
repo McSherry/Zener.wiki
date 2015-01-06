@@ -1,7 +1,7 @@
 The filesystem API is one of the APIs provided by the `ZenerCore` class. It allows client-side code (such as JavaScript) to access the filesystem of the system that Zener is running on.
 
 1. [Using the API](#using-the-api)
-    1. [The `:fs` Route](#the-fs-route)
+    1. [Overview](#overview)
 
 ## Using the API
 
@@ -37,3 +37,32 @@ The API uses HTTP methods to specify intent. The method in use, along with the i
 |   `HEAD`     | Check file exists.  | Check directory exists.     |
 |   `POST`     | Create file.        | &mdash;                     |
 |   `DELETE`   | Delete file.        | Delete directory.           |
+
+Excluding `HEAD`, all API endpoints return a JSON response. Minimally, this response contains a `status` name-value pair containing the HTTP status of the response.
+
+The API accepts, as the value of its `path` variable, both absolute and relative file paths. File paths may contain forward- or backwards-slashes, and any URL encoding (e.g. `%5C` in the URL will be treated as `\`) will be decoded.
+
+### The `GET` Method
+
+The `GET` method is used to read file contents or retrieve a directory listing. Which action is taken is determined automatically.
+
+When reading a file, its contents are treated as ASCII text, and are URL-encoded before being returned via the API. For example, `GET`ting a file with the contents `Hello, World!` would return the following response on success.
+
+```json
+{
+    "file": "Hello%2C+World%21",
+    "status": 200
+}
+```
+
+Instead of file contents, `GET`ting a directory will return two arrays of paths: one listing all files in the directory, and one listing all other directories in the specified directory. These paths are given in full (i.e. `C:\Foo\Baz.txt` instead of `Baz.txt`), and are URL-encoded. An example successful response is provided below.
+
+```json
+{
+    "files": [ "H%3A%5CFoo%5Cfile.txt", "H%3A%5CFoo%5Cfile2.txt" ],
+    "directories": [ "H%3A%5CFoo%5CBaz" ],
+    "status": 200
+}
+```
+
+This response would be given for a request to `:fs/H:\Foo`, a directory containing the files `file.txt` and `file2.txt`, and a subdirectory `Baz`.
