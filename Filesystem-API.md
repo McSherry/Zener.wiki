@@ -81,12 +81,24 @@ The path provided in the URL should be the path of the file you want to check.
 
 ### The `POST` Method
 
-If you need to create a file, or write to an existing file, the `POST` method should be used. The path used in the URL should be the path of the file you want to create or write to. As with most other methods, the `POST` method will return a JSON response containing a `status` variable with the HTTP response status.
+If you need to create a file, or write to an existing file, the `POST` method should be used. The path used in the URL should be the path of the file you want to create or write to. As with most other methods, the `POST` method will return a JSON response containing `status` and `message` variables. The `status` variable contains the HTTP response status.
 
 ```json
 {
-    "status": 200
+    "message": "File created.",
+    "status":  200
 }
 ```
 
 To specify the data to be written to the file, a `POST` variable with the name `fileContent` should be included with the request. This variable can be passed with the `application/x-www-form-urlencoded` or `multipart/form-data` media types, although the latter is recommended for larger files.
+
+### The `DELETE` Method
+
+The `DELETE` method allows the deletion of files and directories. The provided path must be the file or directory to be deleted. Upon successful deletion, this API will return a JSON response with `status` and `message` variables.
+
+```json
+{
+    "message": "File deleted.",
+    "status":  200
+}
+```
