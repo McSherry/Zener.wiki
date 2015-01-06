@@ -6,6 +6,7 @@ The filesystem API is one of the APIs provided by the `ZenerCore` class. It allo
     3. [The `HEAD` Method](#the-head-method)
     4. [The `POST` Method](#the-post-method)
     5. [The `DELETE` Method](#the-delete-method)
+2. [Error Handling](#error-handling)
 
 ## Using the API
 
@@ -102,3 +103,18 @@ The `DELETE` method allows the deletion of files and directories. The provided p
     "status":  200
 }
 ```
+
+## Error Handling
+
+The filesystem API indicates that an error occured through HTTP response status code. This status code (with all methods excluding `HEAD`) is also present in the JSON response body, in the form of a name-value pair with the name `status`.
+
+A reference of HTTP status codes and their meanings is given below.
+
+|    HTTP Status Code    |    Error / Meaning    |
+|------------------------|-----------------------|
+|    `400`               | The provided path was invalid. |
+|    `401`               | You don't have permission to access this file/directory. |
+|    `404`               | The file/directory was not found. |
+|    `405`               | The specified request method was not supported. |
+|    `414`               | The provided path was too long for the filesystem. |
+|    `500`               | An unspecified I/O error occurred. Try again. |
