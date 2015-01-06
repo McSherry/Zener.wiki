@@ -118,3 +118,5 @@ A reference of HTTP status codes and their meanings is given below.
 |    `405`               | The specified request method was not supported. |
 |    `414`               | The provided path was too long for the filesystem. |
 |    `500`               | An unspecified I/O error occurred. Try again. |
+
+Unless otherwise specified, all API methods will return `200` on success.
