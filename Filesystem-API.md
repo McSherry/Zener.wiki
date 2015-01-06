@@ -31,9 +31,9 @@ When this is enabled, the appropriate routes (starting with `:fs`) are added to 
 
 The API uses HTTP methods to specify intent. The method in use, along with the item at the given path, determine the action that will be taken. A quick reference of actions is given below.
 
-| Method  |     File Action     |    Directory Action    |
-|---------|---------------------|------------------------|
-|  `GET`  | Read file contents. | Get directory listing. |
-| `HEAD`  | Check file exists.  | Check directory exists.|
-| `POST`  | Create file.        | &mdash;                |
-| `DELETE`| Delete file.        | Delete directory.      |
+| HTTP Method  |     File Action     |    Directory Action         |
+|--------------|---------------------|-----------------------------|
+|   `GET`      | Read file contents. | Retrieve directory listing. |
+|   `HEAD`     | Check file exists.  | Check directory exists.     |
+|   `POST`     | Create file.        | &mdash;                     |
+|   `DELETE`   | Delete file.        | Delete directory.           |
