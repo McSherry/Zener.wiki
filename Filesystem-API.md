@@ -2,6 +2,7 @@ The filesystem API is one of the APIs provided by the `ZenerCore` class. It allo
 
 1. [Using the API](#using-the-api)
     1. [Overview](#overview)
+    2. [The `GET` Method](#the-get-method)
 
 ## Using the API
 
