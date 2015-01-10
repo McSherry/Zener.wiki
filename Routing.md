@@ -22,6 +22,8 @@ foo/baz
 
 Additionally, format strings are case-insensitive. This means that a format string such as `/foo/baz/` (and all equivalents) would match the path `/FOO/bAz/` or similar.
 
+**Note:** When using `ZenerCore`, user-defined format strings must not start with the colon (`:`) character. Format strings starting with a colon character are reserved for internal use.
+
 ### Variables
 
 As well as the basic format string shown above, format strings can contain variables. These variables are passed to the [[route handler|Handlers]] when that handler is called. Variables are defined in format strings using square brackets (`[]`). The name of the variable is placed between these square brackets. This name is used to identify the variable when it is passed to the handler. An example is given below.
