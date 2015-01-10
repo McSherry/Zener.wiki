@@ -7,23 +7,18 @@ The method call API, as with the filesystem API, is provided by `ZenerCore`, and
 
 ## Enabling the API
 
-As with the filesystem API, the method call API is enabled via `ZenerContext`. The API uses a `Dictionary<string, Func<dynamic, string>>` to hold the list of methods and their names. If this dictionary is empty when passed to `ZenerCore`, the API will be disabled. Otherwise, it will be enabled.
-
-The dictionary is exposed in `ZenerContext` through the `Methods` property. You can also assign it a value through the constructor's `methods` named parameter.
+As with the filesystem API, the method call API is enabled via `ZenerContext`. It can be enabled using either the `useMethodCall` named constructor parameter.
 
 ```c#
 var ctx = new ZenerCore(
     address: ...,
     port:    ...,
 
-    methods: new Dictionary<string, Func<dynamic, string>>()
-    {
-        { "method1", d => "Hello, World!" }
-    }
+    useMethodCall: true
 );
 ```
 
-The dictionary's `string` key is the name the method will be identified by. It is case-insensitive.
+The method call API can also be enabled by setting the `EnableMethodCallApi` property of `ZenerContext` to true.
 
 ## Writing Methods
 
@@ -31,9 +26,17 @@ The methods provided to the API must fit the `Func<dynamic, string>` delegate, b
 
 The methods take a `dynamic` as a parameter. This parameter is identical in value to the `HttpRequest.POST` property, and so contains any `POST` data sent with the request.
 
+The methods to make available are stored in the `Methods` property of `ZenerContext`. This property is a dictionary of type `Dictionary<string, Func<dynamic, string>>`. The dictionary's key (`string`) is used to store the case-sensitive name of the method, and the value (`Func<dynamic, string>`) is the method to be called.
+
+```c#
+var ctx = new ZenerContext(...);
+
+ctx.Methods.Add("testMethod", d => "Hello, World!");
+```
+
 ## Making Calls
 
-When enabled, the method call API adds a route with the format `:call/[*method]` to the `ZenerCore`'s router. To make a method call, clients should send a request with the `method` variable replaced by the case-insensitive method name.
+When enabled, the method call API adds a route with the format `:call/[*method]` to the `ZenerCore`'s router. To make a method call, clients should send a request with the `method` variable replaced by the case-sensitive method name. For example, if you were calling the example method defined in the previous section, the request would be sent to `:call/testMethod`.
 
 Upon a successful call, the API will return a JSON response indicating whether the method returned a non-`null` value. If the method did return a non-`null` value, this value will be included in the response. The included value will be URL-encoded. An example response (for the method shown in the above example) is given below.
 
