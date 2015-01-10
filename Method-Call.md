@@ -7,7 +7,7 @@ The method call API, as with the filesystem API, is provided by `ZenerCore`, and
 
 ## Enabling the API
 
-As with the filesystem API, the method call API is enabled via `ZenerContext`. It can be enabled using either the `useMethodCall` named constructor parameter.
+As with the filesystem API, is disabled by default. It can be enabled in the `ZenerContext`'s constructor via the `useMethodCall` named parameter. After being enabled, methods must then be added as is detailed in [_Writing Methods_](#writing-methods).
 
 ```c#
 var ctx = new ZenerCore(
