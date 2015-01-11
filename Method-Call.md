@@ -7,32 +7,21 @@ The method call API, as with the filesystem API, is provided by `ZenerCore`, and
 
 ## Enabling the API
 
-As with the filesystem API, is disabled by default. It can be enabled in the `ZenerContext`'s constructor via the `useMethodCall` named parameter. After being enabled, methods must then be added as is detailed in [_Writing Methods_](#writing-methods).
-
-```c#
-var ctx = new ZenerCore(
-    address: ...,
-    port:    ...,
-
-    useMethodCall: true
-);
-```
-
-The method call API can also be enabled by setting the `EnableMethodCallApi` property of `ZenerContext` to true.
-
-## Writing Methods
-
-The methods provided to the API must fit the `Func<dynamic, string>` delegate, but are not required to return meaningful data. If the method doesn't need to return meaningful data, it should return `null`. A `null` return value will be interpreted by the method call API as a sign that no data has been returned, and it will indicate this in its response to the caller.
-
-The methods take a `dynamic` as a parameter. This parameter is identical in value to the `HttpRequest.POST` property, and so contains any `POST` data sent with the request.
-
-The methods to make available are stored in the `Methods` property of `ZenerContext`. This property is a dictionary of type `Dictionary<string, Func<dynamic, string>>`. The dictionary's key (`string`) is used to store the case-sensitive name of the method, and the value (`Func<dynamic, string>`) is the method to be called.
+As with the filesystem API, is disabled by default. It can be enabled via the `methods` named constructor parameter, which has the type `Dictionary<string, Func<dynamic, string>>`, or via the `Methods` property of `ZenerContext`. In each case, the API will be enabled when the dictionary contains one or more methods.
 
 ```c#
 var ctx = new ZenerContext(...);
 
 ctx.Methods.Add("testMethod", d => "Hello, World!");
 ```
+
+The dictionary's key (which is of type `string`) is the name to give the method. This name is case-sensitive. The value (which is of type `Func<dynamic, string>`) is the actual method to be called.
+
+## Writing Methods
+
+The methods provided to the API must fit the `Func<dynamic, string>` delegate, but are not required to return meaningful data. If the method doesn't need to return meaningful data, it should return `null`. A `null` return value will be interpreted by the method call API as a sign that no data has been returned, and it will indicate this in its response to the caller.
+
+The methods take a `dynamic` as a parameter. This parameter is identical in value to the `HttpRequest.POST` property, and so contains any `POST` data sent with the request.
 
 ## Making Calls
 
