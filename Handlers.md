@@ -42,3 +42,24 @@ class HttpRequest
     byte[] Raw;
 }
 ```
+
+The `dynamic` properties of the class (`POST`, `GET`, and `Cookies`), when values are present in the request, have the type `System.Dynamic.ExpandoObject`. The names of the variables sent with the request are filtered to remove characters which cannot be used in C# identifiers (for example, `example-variable` &rarr; `examplevariable`). These variables can then be accessed like properties of the class (`string exVar = HttpRequest.POST.examplevariable;`).
+
+If no values are sent with the request, the associated `dynamic` property will have the type `SynapLink.Zener.Empty`. This means that you can check for `POST`/`GET` variables and cookies in the manner shown below.
+
+```c#
+HttpRequest req;
+
+if (req.POST is Empty)
+{
+    // Handle empty POST
+}
+else
+{
+    // Work with POST variables
+}
+```
+
+`GET` variables in the query string and cookie values are interpreted as strings. `POST` variables, however, are only added to the `ExpandoObject` as strings if they use a `text/*` media type (`text/plain`, `text/html`, etc). If they do not use a `text/*` media type, they are added to the `ExpandoObject` as byte arrays.
+
+`POST` variables are set when the request is sent with the `Content-Type` header set to `application/x-www-form-urlencoded` or `multipart/form-data`. Additionally, when using `multipart/form-data`, only parts with their `Content-Disposition` header set to `form-data` will be set.
