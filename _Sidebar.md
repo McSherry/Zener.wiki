@@ -8,4 +8,3 @@
 **`ZenerCore` APIs**
 - [[Filesystem|Filesystem API]]
 - [[Method Call]]
-- [[Events]]
