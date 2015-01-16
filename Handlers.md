@@ -89,10 +89,16 @@ class HttpResponse
     // followed by a new-line (CRLF).
     void WriteLine(object);
     void WriteLine(string);
-    void WriteLine(string, object);
+    void WriteLine(string, params object[]);
 
     // Generally, writes the remaining bytes to the
     // network and closes the socket.
     void Close();
 }
 ```
+
+The class itself does not directly provide methods for adding headers and cookies. Instead, one must use the `Headers` and `Cookies` properties (which implement `ICollection<BasicHttpHeader>` and `ICollection<HttpCookie>`, respectively) and their methods.
+
+The `Write`/`WriteLine` methods which take a `params object[]` parameter are analogous to the `String.Format` method. The `string` parameter is a [.NET composite format string](http://msdn.microsoft.com/en-us/library/txafckwd\(v=vs.110\).aspx), and the contents of the `object[]` are inserted as appropriate.
+
+**Note:** All changes to response headers/cookies/the response status must be made before any calls to `Write` or `WriteLine`. These methods, when called, will send the response headers if they have not already been sent.
