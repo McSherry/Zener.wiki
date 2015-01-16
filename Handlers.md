@@ -1,7 +1,7 @@
 1. [What is a Route Handler?](#what-is-a-route-handler)
 2. [Writing Route Handlers](#writing-route-handlers)
-    1. [Working with `HttpRequest`](#working-with-httprequest)
-    2. [Working with `HttpResponse`](#working-with-httpresponse)
+    1. [`HttpRequest` Overview](#httprequest-overview)
+    2. [`HttpResponse` Overview](#httpresponse-overview)
 
 ## What is a Route Handler?
 
@@ -17,7 +17,7 @@ The `HttpRequest` class provides the information sent with the client's request,
 
 At their most basic, route handlers are extremely simple. The most basic handler would only require working with the `HttpResponse` class passed to it.  This section will provide details which will make easier the writing of route handlers.
 
-### Working with `HttpRequest`
+### `HttpRequest` Overview
 
 As mentioned, the class `HttpRequest` provides details of the client's request to the server. It will also parse the request URL's query string (`GET` variables), variables sent in the request's body (`POST` variables), and the cookies the client has sent. Provided below is an outline of the class.
 
@@ -65,7 +65,7 @@ else
 
 `POST` variables are set when the request is sent with the `Content-Type` header set to `application/x-www-form-urlencoded` or `multipart/form-data`. Additionally, when using `multipart/form-data`, only parts with their `Content-Disposition` header set to `form-data` will be set.
 
-### Working with `HttpResponse`
+### `HttpResponse` Overview
 
 The `HttpResponse` class is used to create the response that will be sent to client. As well as writing directly to the response body, the class also enables the setting of the response status code, response headers, and cookies. The class's general structure is provided below.
 
