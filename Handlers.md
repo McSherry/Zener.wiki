@@ -1,6 +1,7 @@
 1. [What is a Route Handler?](#what-is-a-route-handler)
 2. [Writing Route Handlers](#writing-route-handlers)
     1. [Working with `HttpRequest`](#working-with-httprequest)
+    2. [Working with `HttpResponse`](#working-with-httpresponse)
 
 ## What is a Route Handler?
 
@@ -63,3 +64,35 @@ else
 `GET` variables in the query string and cookie values are interpreted as strings. `POST` variables, however, are only added to the `ExpandoObject` as strings if they use a `text/*` media type (`text/plain`, `text/html`, etc). If they do not use a `text/*` media type, they are added to the `ExpandoObject` as byte arrays.
 
 `POST` variables are set when the request is sent with the `Content-Type` header set to `application/x-www-form-urlencoded` or `multipart/form-data`. Additionally, when using `multipart/form-data`, only parts with their `Content-Disposition` header set to `form-data` will be set.
+
+### Working with `HttpResponse`
+
+The `HttpResponse` class is used to create the response that will be sent to client. As well as writing directly to the response body, the class also enables the setting of the response status code, response headers, and cookies. The class's general structure is provided below.
+
+```c#
+class HttpResponse
+{
+    // An enum property which sets the status code
+    // sent with the response.
+    HttpStatus StatusCode;
+    // The headers sent with the server's response.
+    HttpHeaderCollection Headers;
+    // The cookies sent with the server's response.
+    HttpCookieCollection Cookies;
+
+    // Writes the provided parameter to the response body.
+    void Write(object);
+    void Write(string);
+    void Write(IEnumerable<byte>);
+    void Write(string, params object[]);
+    // Writes the provided parameter to the response body,
+    // followed by a new-line (CRLF).
+    void WriteLine(object);
+    void WriteLine(string);
+    void WriteLine(string, object);
+
+    // Generally, writes the remaining bytes to the
+    // network and closes the socket.
+    void Close();
+}
+```
