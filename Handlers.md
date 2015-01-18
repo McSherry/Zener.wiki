@@ -72,6 +72,9 @@ The `HttpResponse` class is used to create the response that will be sent to cli
 ```c#
 class HttpResponse
 {
+    // The response line that will be sent with
+    // the server's response.
+    string ResponseLine;
     // An enum property which sets the status code
     // sent with the response.
     HttpStatus StatusCode;
