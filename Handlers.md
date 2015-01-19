@@ -31,7 +31,7 @@ class HttpRequest
     // The HTTP protocol version (e.g. HTTP/1.1)
     string HttpVersion;
     // The headers sent with the request.
-    // Implements ICollection<BasicHttpHeader>
+    // Implements ICollection<HttpHeader>
     HttpHeaderCollection Headers;
     // The POST variables
     dynamic POST;
@@ -78,9 +78,9 @@ class HttpResponse
     // An enum property which sets the status code
     // sent with the response.
     HttpStatus StatusCode;
-    // The headers sent with the server's response.
+    // The headers to send with the server's response.
     HttpHeaderCollection Headers;
-    // The cookies sent with the server's response.
+    // The cookies to send with the server's response.
     HttpCookieCollection Cookies;
 
     // Writes the provided parameter to the response body.
@@ -100,7 +100,7 @@ class HttpResponse
 }
 ```
 
-The class itself does not directly provide methods for adding headers and cookies. Instead, one must use the `Headers` and `Cookies` properties (which implement `ICollection<BasicHttpHeader>` and `ICollection<HttpCookie>`, respectively) and their methods.
+The class itself does not directly provide methods for adding headers and cookies. Instead, one must use the `Headers` and `Cookies` properties (which implement `ICollection<HttpHeader>` and `ICollection<HttpCookie>`, respectively) and their methods.
 
 The `Write`/`WriteLine` methods which take a `params object[]` parameter are analogous to the `String.Format` method. The `string` parameter is a [.NET composite format string](http://msdn.microsoft.com/en-us/library/txafckwd\(v=vs.110\).aspx), and the contents of the `object[]` are inserted as appropriate.
 
