@@ -103,7 +103,7 @@ class HttpResponse
     // Closes the response, flushing any buffers and
     // disposing of any disposable resources.
     void Close();
-    // Calls HttpResponse#Close
+    // Calls HttpResponse#Close.
     void IDisposable.Dispose();
 }
 ```
