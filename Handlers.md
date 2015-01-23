@@ -82,6 +82,12 @@ class HttpResponse
     HttpHeaderCollection Headers;
     // The cookies to send with the server's response.
     HttpCookieCollection Cookies;
+    // Whether output should be buffered and sent all
+    // at once rather than in separate chunks.
+    bool BufferOutput;
+    // The encoding used when writing strings to the
+    // response.
+    Encoding Encoding;
 
     // Writes the provided parameter to the response body.
     void Write(object);
@@ -94,9 +100,11 @@ class HttpResponse
     void WriteLine(string);
     void WriteLine(string, params object[]);
 
-    // Generally, writes the remaining bytes to the
-    // network and closes the socket.
+    // Closes the response, flushing any buffers and
+    // disposing of any disposable resources.
     void Close();
+    // Calls HttpResponse#Close
+    void IDisposable.Dispose();
 }
 ```
 
