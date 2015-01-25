@@ -8,3 +8,4 @@
 **`ZenerCore` APIs**
 - [[Filesystem|Filesystem API]]
 - [[Method Call|Method Call API]]
+- [[Error Handling]]
