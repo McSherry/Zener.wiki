@@ -3,11 +3,12 @@
     1. [Variables](#variables)
     2. [Unbounded Variables](#unbounded-variables)
 3. [Names](#names)
-4. [Handlers](#handlers)
+4. [Method Constraints](#method-constraints)
+5. [Handlers](#handlers)
 
 ## What is a Route?
 
-Routes are fairly simple. They comprise a format string, a name, and a handler. In the `ZenerCore` class, this format string is compared to the path of an HTTP request. If the path and the string match, the handler is called. Currently, routes are the only way to respond to an HTTP request.
+Routes are fairly simple. They comprise a format string, a name, an optional method constraint, and a handler. In the `ZenerCore` class, the format string is compared to the path of an HTTP request and the request method is checked against the method constraint. If the path is a match and the method is acceptable, the handler is called. Currently, routes are the only way to respond to an HTTP request.
 
 ## Format Strings
 
@@ -51,6 +52,12 @@ This format would then match paths such as `/users/jane/doe`, with the variable 
 ## Names
 
 Route names don't currently have a use (although the `Router` class can look handlers up by name). Route names can be any string value. By default, they're set to the route's format string.
+
+## Method Constraints
+
+Method constraints allow you to specify which HTTP request methods are acceptable for the route. For example, if you were using the format string `/account/messages/[messageId]`, you could have a route constrained to `GET` to show the message content and another constrained to `DELETE` to delete the message.
+
+Method constraints use an `IList<string>` to store all acceptable methods. The methods themselves are case-insensitive, meaning `GET == get == GeT`.
 
 ## Handlers
 
