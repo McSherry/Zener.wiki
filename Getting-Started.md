@@ -7,7 +7,7 @@ Prebuilt binaries won't be available until Zener hits `v1.0.0`, but Git tags are
 The utilities Zener provides are all brought together in the `ZenerCore` class. `ZenerCore` abstracts over Zener's HTTP server and routing, and should be great for most use-cases. To get started, here's a "Hello, World!" example.
 
 ```c#
-using SynapLink.Zener;
+using McSherry.Zener;
 
 using Console = System.Console;
 using IPAddress = System.Net.IPAddress;
