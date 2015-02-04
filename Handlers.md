@@ -44,9 +44,9 @@ class HttpRequest
 }
 ```
 
-The `dynamic` properties of the class (`POST`, `GET`, and `Cookies`), when values are present in the request, have the type `System.Dynamic.ExpandoObject`. The names of the variables sent with the request are filtered to remove characters which cannot be used in C# identifiers (for example, `example-variable` &rarr; `examplevariable`). These variables can then be accessed like properties of the class (`string exVar = HttpRequest.POST.examplevariable;`).
+The `dynamic` properties of the class (`POST`, `GET`, and `Cookies`), when values are present in the request, have the type `System.Dynamic.ExpandoObject`. The names of the variables sent with the request are filtered to remove characters which cannot be used in C# identifiers (for example, `example-variable` &rarr; `examplevariable`). These variables can then be accessed like properties of the class (`HttpRequest.POST.examplevariable;`).
 
-If no values are sent with the request, the associated `dynamic` property will have the type `SynapLink.Zener.Empty`. This means that you can check for `POST`/`GET` variables and cookies in the manner shown below.
+If no values are sent with the request, the associated `dynamic` property will have the type `McSherry.Zener.Empty`. This means that you can check for `POST`/`GET` variables and cookies in the manner shown below.
 
 ```c#
 HttpRequest req;
