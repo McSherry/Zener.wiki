@@ -1,11 +1,11 @@
 - [[Home]]
 - [[Getting Started]]
 
-# The Essentials
+## The Essentials
 - [[Routing]]
 - [[Handlers]]
 
-# `ZenerCore` APIs
+## `ZenerCore` APIs
 - [[Filesystem|Filesystem API]]
 - [[Method Call|Method Call API]]
 - [[Error Handling]]
