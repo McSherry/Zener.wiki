@@ -4,7 +4,7 @@
 **The Essentials**
 - [[Routing]]
 - [[Handlers]]
-- [[Reference]]
+- [[Library Reference]]
 
 **`ZenerCore` APIs**
 - [[Filesystem|Filesystem API]]
