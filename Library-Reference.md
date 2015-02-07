@@ -1,0 +1,35 @@
+Provided below is a directory of all public namespaces, classes, interfaces, and structs provided in Zener. This reference will be kept accurate for the latest tagged release.
+
+- `McSherry.Zener` namespace
+    - [[Zener static class|McSherry.Zener.Zener class]]
+    - [[ZenerContext class|McSherry.Zener.ZenerContext class]]
+    - [[ZenerCore class|McSherry.Zener.ZenerCore class]]
+    - `McSherry.Zener.Archives` namespace
+        - [[Archive abstract class|McSherry.Zener.Archives.Archive abstract class]]
+        = [[Archiving static class|McSherry.Zener.Archives.Archiving static class]]
+        - [[CabinetArchive class|McSherry.Zener.Archives.CabinetArchive class]]
+        - [[FileBuffer class|McSherry.Zener.Archives.FileBuffer class]]
+        - [[Filemark struct|McSherry.Zener.Archives.Filemark struct]]
+        - [[GzipArchive class|McSherry.Zener.Archives.GzipArchive struct]]
+        - [[KeyedFileBuffer class|McSherry.Zener.Archives.KeyedFileBuffer class]]
+        - [[SingleFileArchive abstract class|McSherry.Zener.Archives.SingleFileArchive abstract class]]
+        - [[TarArchive class|McSherry.Zener.Archives.TarArchive class]]
+        - [[UstarArchive class|McSherry.Zener.Archives.UstarArchive class]]
+        - [[ZlibArchive class|McSherry.Zener.Archives.ZlibArchive class]]
+    - `McSherry.Zener.Core` namespace
+        - [[MediaTypeMap class|McSherry.Zener.Core.MediaTypeMap class]]
+        - [[Route class|McSherry.Zener.Core.Route class]]
+        - [[Router class|McSherry.Zener.Core.Router class]]
+        - [[Routing static class|McSherry.Zener.Core.Routing static class]]
+    - `McSherry.Zener.Net` namespace
+        - [[HttpCookie class|McSherry.Zener.Net.HttpCookie class]]
+        - [[HttpCookieCollection class|McSherry.Zener.Net.HttpCookieCollection class]]
+        - [[HttpHeader class|McSherry.Zener.Net.HttpHeader class]]
+        - [[HttpHeaderCollection class|McSherry.Zener.Net.HttpHeaderCollection class]]
+        - [[HttpRequest class|McSherry.Zener.Net.HttpRequest class]]
+        - [[HttpResponse class|McSherry.Zener.Net.HttpResponse class]]
+        - [[HttpServer class|McSherry.Zener.Net.HttpServer class]]
+        - [[HttpServerMessage struct|McSherry.Zener.Net.HttpServerMessage struct]]
+        - [[NamedParametersHttpHeader class|McSherry.Zener.Net.NamedParametersHttpHeader class]]
+        - [[NameValueHttpHeader class|McSherry.Zener.Net.NameValueHttpHeader class]]
+        - [[Networking static class|McSherry.Zener.Net.Networking static class]]
