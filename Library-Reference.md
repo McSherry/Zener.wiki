@@ -6,7 +6,7 @@ Provided below is a directory of all public namespaces, classes, interfaces, and
     - [[ZenerCore class|McSherry.Zener.ZenerCore class]]
     - `McSherry.Zener.Archives` namespace
         - [[Archive abstract class|McSherry.Zener.Archives.Archive abstract class]]
-        = [[Archiving static class|McSherry.Zener.Archives.Archiving static class]]
+        - [[Archiving static class|McSherry.Zener.Archives.Archiving static class]]
         - [[CabinetArchive class|McSherry.Zener.Archives.CabinetArchive class]]
         - [[FileBuffer class|McSherry.Zener.Archives.FileBuffer class]]
         - [[Filemark struct|McSherry.Zener.Archives.Filemark struct]]
