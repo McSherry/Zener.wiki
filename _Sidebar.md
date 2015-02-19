@@ -3,6 +3,7 @@
 
 **The Essentials**
 - [[Routing]]
+- [[Virtual Hosting]]
 - [[Handlers]]
 - [[Library Reference]]
 
