@@ -19,27 +19,26 @@ namespace HelloWorld
         static void Main()
         {
             ZenerContext ctx = new ZenerContext(
-                address: IPAddress.Loopback,
-                port:    8080
+                defaultAddress: IPAddress.Loopback,
+                defaultPort:    8080
             );
             ZenerCore zc = new ZenerCore(ctx);
 
-            zc.Routes.AddHandler(
+            zc.DefaultHost.Router.AddHandler(
                 "/",
                 (rq, rs, pr) => rs.Write("Hello, World!")
             );
-
-            Console.Read();
         }
     }
 }
 ```
 
-The class `ZenerCore` takes a `ZenerContext` as an argument for its constructor. The context class contains all the information `ZenerCore` needs to get started, such as the IP address and port to bind to. In this case, we set the IP address to the IPv4 loopback, and the port to `8080`.
+The class `ZenerCore` takes a `ZenerContext` as an argument for its constructor. The context class contains all the information `ZenerCore` needs to get started. In this case, we've specified a default IP address and a default port. These are used to set up a default virtual host, which we then add a route to.
 
 Once you've started your application with the above code, you should be able to head to [`127.0.0.1:8080`](http://127.0.0.1:8080) to see the message.
 
 ## Further Reading
 
 - [[Routing]] &ndash; Details on Zener's routing system and route formats
+- [[Virtual Hosting]] &ndash; The low-down on virtual hosting with Zener
 - [[Handlers]] &ndash; Everything you need to know about handling requests
