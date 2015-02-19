@@ -4,7 +4,6 @@
     2. [Unbounded Variables](#unbounded-variables)
 3. [Names](#names)
 4. [Method Constraints](#method-constraints)
-5. [Handlers](#handlers)
 
 ## What is a Route?
 
@@ -58,7 +57,3 @@ Route names don't currently have a use (although the `Router` class can look han
 Method constraints allow you to specify which HTTP request methods are acceptable for the route. For example, if you were using the format string `/account/messages/[messageId]`, you could have a route constrained to `GET` to show the message content and another constrained to `DELETE` to delete the message.
 
 Method constraints use an `IList<string>` to store all acceptable methods. The methods themselves are case-insensitive, meaning `GET == get == GeT`.
-
-## Handlers
-
-Route handlers are covered in their own article: [[Handlers]].
