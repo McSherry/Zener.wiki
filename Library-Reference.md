@@ -17,11 +17,16 @@ Provided below is a directory of all public namespaces, classes, interfaces, and
         - [[UstarArchive class|McSherry.Zener.Archives.UstarArchive class]]
         - [[ZlibArchive class|McSherry.Zener.Archives.ZlibArchive class]]
     - `McSherry.Zener.Core` namespace
+        - [[HostRouter class|McSherry.Zener.Core.HostRouter class]]
+        - [[MediaType class|McSherry.Zener.Core.MediaType class]]
         - [[MediaTypeMap class|McSherry.Zener.Core.MediaTypeMap class]]
+        - [[Rfc1952 static class|McSherry.Zener.Core.Rfc1952 static class]]
         - [[Route class|McSherry.Zener.Core.Route class]]
         - [[Router class|McSherry.Zener.Core.Router class]]
         - [[Routing static class|McSherry.Zener.Core.Routing static class]]
+        - [[VirtualHost class|McSherry.Zener.Core.VirtualHost class]]
     - `McSherry.Zener.Net` namespace
+        - [[CsvHttpHeader class|McSherry.Zener.Net.CsvHttpHeader class]]
         - [[HttpCookie class|McSherry.Zener.Net.HttpCookie class]]
         - [[HttpCookieCollection class|McSherry.Zener.Net.HttpCookieCollection class]]
         - [[HttpHeader class|McSherry.Zener.Net.HttpHeader class]]
@@ -33,3 +38,5 @@ Provided below is a directory of all public namespaces, classes, interfaces, and
         - [[NamedParametersHttpHeader class|McSherry.Zener.Net.NamedParametersHttpHeader class]]
         - [[NameValueHttpHeader class|McSherry.Zener.Net.NameValueHttpHeader class]]
         - [[Networking static class|McSherry.Zener.Net.Networking static class]]
+        - [[Rfc2045 static class|McSherry.Zener.Net.Rfc2045 static class]]
+        - [[Rfc2616 static class|McSherry.Zener.Net.Rfc2616 static class]]
