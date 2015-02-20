@@ -23,7 +23,7 @@ Format strings mustn't contain ports. A format string containing a port will nev
 
 ### Variables
 
-The format strings for variables can have variables, and variables are declared in format strings in exactly the same manner (for example, `[username].example.org`). However, unlike with route format strings, the variables in virtual host format strings may not contain unbounded variables.
+The format strings for virtual hosts can have variables, and variables are declared in format strings in exactly the same manner  as they are in route format strings (for example, `[username].example.org`). However, unlike with route format strings, the variables in virtual host format strings may be unbounded variables.
 
 In addition, the same rules for variable positioning apply, but with a period (`.`) in place of a forward slash (`/`). That is, a variable that does not immediately follow or immediately precede a period is not guaranteed to work.
 
