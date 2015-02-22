@@ -18,6 +18,7 @@ Provided below is a directory of all public namespaces, classes, interfaces, and
         - [[ZlibArchive class|McSherry.Zener.Archives.ZlibArchive class]]
     - `McSherry.Zener.Core` namespace
         - [[HostRouter class|McSherry.Zener.Core.HostRouter class]]
+        - [[IndexedDictionary class|McSherry.Zener.Core.IndexedDictionary class]]
         - [[MediaType class|McSherry.Zener.Core.MediaType class]]
         - [[MediaTypeMap class|McSherry.Zener.Core.MediaTypeMap class]]
         - [[Rfc1952 static class|McSherry.Zener.Core.Rfc1952 static class]]
