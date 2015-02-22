@@ -39,5 +39,6 @@ Provided below is a directory of all public namespaces, classes, interfaces, and
         - [[NamedParametersHttpHeader class|McSherry.Zener.Net.NamedParametersHttpHeader class]]
         - [[NameValueHttpHeader class|McSherry.Zener.Net.NameValueHttpHeader class]]
         - [[Networking static class|McSherry.Zener.Net.Networking static class]]
+        - [[OrderedCsvHttpHeader class|McSherry.Zener.Net.OrderedCsvHttpHeader class]]
         - [[Rfc2045 static class|McSherry.Zener.Net.Rfc2045 static class]]
         - [[Rfc2616 static class|McSherry.Zener.Net.Rfc2616 static class]]
