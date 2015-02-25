@@ -24,7 +24,7 @@ namespace HelloWorld
             );
             ZenerCore zc = new ZenerCore(ctx);
 
-            zc.DefaultHost.Router.AddHandler(
+            zc.DefaultHost.Routes.AddHandler(
                 "/",
                 (rq, rs, pr) => rs.Write("Hello, World!")
             );
