@@ -39,8 +39,6 @@ class HttpRequest
     dynamic GET;
     // The cookies sent with the request
     dynamic Cookies;
-    // The raw bytes of the request body
-    byte[] Raw;
 }
 ```
 
