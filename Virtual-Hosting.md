@@ -1,6 +1,7 @@
 1. [What is a Virtual Host?](#what-is-a-virtual-host)
 2. [Format Strings](#format-strings)
     1. [Variables](#variables)
+3. [Examples](#examples)
 
 ## What is a Virtual Host?
 
@@ -28,3 +29,36 @@ The format strings for virtual hosts can have variables, and variables are decla
 In addition, the same rules for variable positioning apply, but with a period (`.`) in place of a forward slash (`/`). That is, a variable that does not immediately follow or immediately precede a period is not guaranteed to work.
 
 **The variables in a virtual host format string are accessible via the `dynamic` parameter in a route handler.** Developers must take care to not duplicate parameter names, as `ZenerCore` will overwrite one of the variables with the other.
+
+## Examples
+
+Virtual hosts are added via the `HostRouter` class, which maintains a set of `VirtualHost` instances and also provides methods for finding virtual hosts based on a hostname and port. `ZenerCore` exposes its `HostRouter` via the property `Hosts`.
+
+The most basic overload of `HostRouter.AddHost` only requires a single parameter: the hostname of the virtual host. A `Hello, World!` example using this overload is shown below.
+
+```c#
+ZenerContext ctx = new ZenerContext(
+    defaultAddress: IPAddress.Any,
+    defaultPort:    8080
+    );
+ZenerCore zc = new ZenerCore(ctx);
+
+zc.Hosts.AddHost("127.0.0.1")
+    .Routes.AddHandler(
+        format:  "/",
+        handler: (request, response, parameters) =>
+        {
+            response.Write("Hello, World! VHost for 127.0.0.1");
+        });
+zc.Hosts.AddHost("127.0.0.2")
+    .Routes.AddHandler(
+        format: "/",
+        handler: (request, response, parameters) =>
+        {
+            response.Write("Hi, World! VHost for 127.0.0.2");
+        });
+```
+
+Once your program is running using this code, you should be able to navigate to [`127.0.0.1:8080`](http://127.0.0.1:8080) and [`127.0.0.2:8080`](http://127.0.0.2:8080), and you should see the two different messages. This works because the IP address range `127.0.0.0/8` (`127.0.0.0`&ndash;`127.255.255.255`) is reserved for mapping back to the local host (operating systems may not map the full range), and because we used the `IPAddress.Any` address value.
+
+There are various other overloads of `AddHost` that allow specifying a name for the virtual host, an IP address to bind to (instead of using the default), a port to bind to (instead of using the default), and a `Router` to use with that virtual host.
