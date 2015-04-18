@@ -1,6 +1,6 @@
 ## Binaries
 
-Prebuilt binaries won't be available until Zener hits `v1.0.0`, but Git tags are pushed for each version. You can grab the source code (and binaries when they're available) from the [Releases](https://github.com/SynapLink/Zener/releases) page. In future, NuGet packages will also be available.
+Prebuilt binaries won't be available until Zener hits `v1.0.0`, but Git tags are pushed for each version. You can grab the source code (and binaries when they're available) from the [Releases](https://github.com/SynapLink/Zener/releases) page. There is also a [NuGet package](https://www.nuget.org/packages/Zener) available for download.
 
 ## Hello, World!
 
